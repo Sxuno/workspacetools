@@ -1,5 +1,7 @@
 ### IGNORE ALL ###
 *
 !.gitignore
+### SCRIPTS ###
+!systemdebug.py
 ### Defaults ###
 !README.md
