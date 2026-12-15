@@ -30,22 +30,24 @@ class RequestHandler(BaseHTTPRequestHandler):
         path = pathlib.Path(ROOT / request)
         print(path)
 
-        if path.is_file() and path.suffix in ('.html', '.js', '.css', '.svg', '.png', '.onnx', '.csv'):
-            self.send_response(200)
-            self.send_header('Content-Type', {
-                '.html' : 'text/html',
-                '.css' : 'text/css',
-                '.js' : 'application/javascript',
-                '.svg' : 'image/svg+xml',
-                '.png' : 'image/png',
-                '.onnx': 'application/octet-stream',
-                '.csv': 'text/csv'
-            }[path.suffix])
-            self.end_headers()
-            self.wfile.write(path.read_bytes())
-            return
-        else:
-            self.send_error(415)
+        if path.is_file(): 
+            if path.suffix in ('.html', '.js', '.css', '.svg', '.png', '.onnx', '.csv'):
+                self.send_response(200)
+                self.send_header('Content-Type', {
+                    '.html' : 'text/html',
+                    '.css' : 'text/css',
+                    '.js' : 'application/javascript',
+                    '.svg' : 'image/svg+xml',
+                    '.png' : 'image/png',
+                    '.onnx': 'application/octet-stream',
+                    '.csv': 'text/csv'
+                }[path.suffix])
+                self.end_headers()
+                self.wfile.write(path.read_bytes())
+                return
+            else:
+                self.send_error(415)
+                return
         self.send_error(404)
 
 server = HTTPServer(('localhost', 8000), RequestHandler)
